@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siraj — Data Scientist & AI Explorer</title>
+    <meta name="description" content="Siraj is a CSE AI & ML student at VIT Chennai, building a career in Data Science. Explore his skills, learning roadmap, and journey.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Grain Overlay -->
+    <div class="grain"></div>
+
+    <!-- Mouse Glow -->
+    <div class="mouse-glow" id="mouse-glow"></div>
+
+    <!-- Animated Mesh Gradient Background -->
+    <div class="mesh-bg">
+        <div class="mesh-blob mesh-blob-1"></div>
+        <div class="mesh-blob mesh-blob-2"></div>
+        <div class="mesh-blob mesh-blob-3"></div>
+        <div class="mesh-blob mesh-blob-4"></div>
+    </div>
+
+    <!-- Interactive Displacement Grid -->
+    <canvas id="grid-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-first">Siraj</span><span class="logo-dot">.</span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#roadmap" class="nav-link">Roadmap</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <button class="nav-burger" id="nav-burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-inner">
+            <div class="hero-left">
+                <div class="hero-label anim-reveal">
+                    <span class="label-line"></span>
+                    Available for opportunities
+                </div>
+                <h1 class="hero-heading">
+                    <span class="anim-split">Hi, I'm Siraj</span>
+                </h1>
+                <h2 class="hero-sub">
+                    <span class="anim-split" style="--d:.15s">I craft stories from data</span>
+                </h2>
+                <p class="hero-desc anim-reveal" style="--d:.3s">
+                    3rd-year CSE <em>AI & Machine Learning</em> student at VIT Chennai, 
+                    on a mission to become a Data Scientist. Obsessed with exploring every 
+                    new AI tool, agent, and breakthrough that hits the market.
+                </p>
+                <div class="hero-ctas anim-reveal" style="--d:.45s">
+                    <a href="#roadmap" class="btn-fill">
+                        <span>Explore Roadmap</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                    <a href="#contact" class="btn-outline">
+                        <span>Say Hello</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-right anim-reveal" style="--d:.4s">
+                <div class="hero-photo-wrapper">
+                    <div class="photo-ring photo-ring-1"></div>
+                    <div class="photo-ring photo-ring-2"></div>
+                    <div class="photo-glow"></div>
+                    <div class="photo-frame">
+                        <img src="profile.jpg" alt="Siraj — Data Scientist" class="hero-photo" id="hero-photo">
+                    </div>
+                    <div class="float-badge-wrapper float-badge-1">
+                        <div class="float-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+                            Python
+                        </div>
+                    </div>
+                    <div class="float-badge-wrapper float-badge-2">
+                        <div class="float-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+                            ML
+                        </div>
+                    </div>
+                    <div class="float-badge-wrapper float-badge-3">
+                        <div class="float-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                            Data
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-label anim-reveal">
+                <span class="label-num">01</span> About
+            </div>
+            <div class="about-layout">
+                <div class="about-heading anim-reveal">
+                    <h2>Curiosity is my<br><span class="text-accent">operating system.</span></h2>
+                </div>
+                <div class="about-body">
+                    <p class="anim-reveal">I'm a builder at heart. While most people scroll past AI news, I dive in — testing every new agent, every new model, every feature drop. I believe the best Data Scientists aren't just number crunchers; they're <em>curious explorers</em> who ask better questions.</p>
+                    <p class="anim-reveal">Currently in my 3rd year at <strong>VIT Chennai</strong>, pursuing B.Tech in Computer Science with a specialization in AI & Machine Learning (2024–2028). I'm methodically building my arsenal — from Python and statistics to machine learning and GenAI.</p>
+                    <div class="about-card anim-reveal">
+                        <div class="about-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 2 3 6 3s6-2 6-3v-5"/></svg>
+                        </div>
+                        <div>
+                            <span class="about-card-label">Education</span>
+                            <strong>Vellore Institute of Technology, Chennai</strong>
+                            <span class="about-card-sub">B.Tech CSE — AI & Machine Learning · 2024–2028</span>
+                        </div>
+                    </div>
+                    <div class="about-card anim-reveal" style="margin-top: 16px;">
+                        <div class="about-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+                        </div>
+                        <div>
+                            <span class="about-card-label">Hobbies</span>
+                            <strong>Strategic Gaming & Logic</strong>
+                            <span class="about-card-sub">Analyzing mechanics and decision trees in competitive strategy games</span>
+                        </div>
+                    </div>
+                    <div class="about-grids anim-reveal" style="margin-top: 24px;">
+                        <div class="about-subgrid">
+                            <h4 class="subgrid-heading">Academic Focus Courses</h4>
+                            <div class="subgrid-items">
+                                <div class="subgrid-item">Linear Algebra</div>
+                                <div class="subgrid-item">DSA</div>
+                                <div class="subgrid-item">SQL</div>
+                            </div>
+                        </div>
+                        <div class="about-subgrid">
+                            <h4 class="subgrid-heading">Certifications</h4>
+                            <div class="subgrid-items">
+                                <div class="subgrid-item">Kaggle Python</div>
+                                <div class="subgrid-item">DeepLearning.AI ML</div>
+                                <div class="subgrid-item">Microsoft Power BI</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section-dark" id="skills">
+        <div class="container">
+            <div class="section-label anim-reveal">
+                <span class="label-num">02</span> Skills
+            </div>
+            <h2 class="section-heading anim-reveal">Tools in my <span class="text-accent">toolkit.</span></h2>
+
+            <!-- Advanced -->
+            <div class="tier anim-reveal">
+                <div class="tier-label tier-label-adv">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    Advanced
+                </div>
+                <div class="tier-grid">
+                    <div class="skill-card">
+                        <div class="skill-card-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6.5 15.5l-3 3M8 12l-5 5M10.5 9.5l-7 7M12 8l-4 4"/><path d="M17.5 8.5l3-3M16 12l5-5M13.5 14.5l7-7M12 16l4-4"/></svg></div>
+                        <span class="skill-card-name">Python</span>
+                        <div class="skill-bar"><div class="skill-progress" style="--w:92%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg></div>
+                        <span class="skill-card-name">Pandas & NumPy</span>
+                        <div class="skill-bar"><div class="skill-progress" style="--w:88%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intermediate -->
+            <div class="tier anim-reveal">
+                <div class="tier-label tier-label-mid">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                    Intermediate
+                </div>
+                <div class="tier-grid">
+                    <div class="skill-card">
+                        <div class="skill-card-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+                        <span class="skill-card-name">SQL</span>
+                        <div class="skill-bar"><div class="skill-progress" style="--w:78%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="12" y1="8" x2="6" y2="16"/><line x1="12" y1="8" x2="18" y2="16"/></svg></div>
+                        <span class="skill-card-name">Scikit-Learn</span>
+                        <div class="skill-bar"><div class="skill-progress" style="--w:75%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg></div>
+                        <span class="skill-card-name">Matplotlib & Seaborn</span>
+                        <div class="skill-bar"><div class="skill-progress" style="--w:72%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+                        <span class="skill-card-name">Linux & Systems</span>
+                        <div class="skill-bar"><div class="skill-progress" style="--w:60%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg></div>
+                        <span class="skill-card-name">Java</span>
+                        <div class="skill-bar"><div class="skill-progress" style="--w:65%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Basic -->
+            <div class="tier anim-reveal">
+                <div class="tier-label tier-label-bas">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    Basic
+                </div>
+                <div class="tier-grid">
+                    <div class="skill-card">
+                        <div class="skill-card-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+                        <span class="skill-card-name">C / C++</span>
+                        <div class="skill-bar"><div class="skill-progress" style="--w:50%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interests -->
+            <div class="interests anim-reveal">
+                <h3 class="interests-heading">What I'm passionate about</h3>
+                <div class="tag-cloud">
+                    <span class="tag">Artificial Intelligence</span>
+                    <span class="tag">Machine Learning</span>
+                    <span class="tag">Data Science</span>
+                    <span class="tag">Generative AI</span>
+                    <span class="tag">LLMs & Agents</span>
+                    <span class="tag">Data Visualization</span>
+                    <span class="tag">Deep Learning</span>
+                    <span class="tag">Natural Language Processing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section" id="roadmap">
+        <div class="container">
+            <div class="section-label anim-reveal">
+                <span class="label-num">03</span> Roadmap
+            </div>
+            <h2 class="section-heading anim-reveal">The learning <span class="text-accent">blueprint.</span></h2>
+            <p class="section-sub anim-reveal">A structured 10-phase journey from Python fundamentals to production-ready ML & AI systems.</p>
+
+            <div class="timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item anim-reveal" data-phase="1">
+                    <div class="timeline-dot"><span>1</span></div>
+                    <div class="timeline-card">
+                        <span class="timeline-tag">Foundation</span>
+                        <h3>Python Powerhouse</h3>
+                        <p>Complete Python from basics to advanced — OOP, file handling, decorators, generators, and modules.</p>
+                        <div class="timeline-chips">
+                            <span>Variables & Types</span><span>Control Flow</span><span>Functions</span><span>OOP</span><span>Data Structures</span><span>File I/O</span><span>Decorators</span><span>Modules</span>
+                        </div>
+                        <span class="timeline-meta">28 chapters</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item anim-reveal" data-phase="2">
+                    <div class="timeline-dot"><span>2</span></div>
+                    <div class="timeline-card">
+                        <span class="timeline-tag">Mathematics</span>
+                        <h3>Stats that Matter</h3>
+                        <p>Statistical foundations — distributions, probability, Bayes' theorem, and hypothesis testing.</p>
+                        <div class="timeline-chips">
+                            <span>Central Tendency</span><span>Distributions</span><span>Probability</span><span>Bayes</span><span>Z/T-Tests</span><span>ANOVA</span>
+                        </div>
+                        <span class="timeline-meta">5 chapters</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item anim-reveal" data-phase="3">
+                    <div class="timeline-dot"><span>3</span></div>
+                    <div class="timeline-card">
+                        <span class="timeline-tag">Computation</span>
+                        <h3>NumPy Ninjas</h3>
+                        <p>Numerical computing — arrays, indexing, broadcasting, matrix operations, and advanced manipulation.</p>
+                        <div class="timeline-chips">
+                            <span>Arrays</span><span>Indexing</span><span>Broadcasting</span><span>Matrix Ops</span><span>Stacking</span>
+                        </div>
+                        <span class="timeline-meta">3 chapters</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item anim-reveal" data-phase="4">
+                    <div class="timeline-dot"><span>4</span></div>
+                    <div class="timeline-card">
+                        <span class="timeline-tag">Data</span>
+                        <h3>Pandas Playground</h3>
+                        <p>Data wrangling mastery — DataFrames, cleaning, merging, groupby, time series, and performance.</p>
+                        <div class="timeline-chips">
+                            <span>DataFrames</span><span>Cleaning</span><span>Filtering</span><span>GroupBy</span><span>Merging</span><span>Time Series</span>
+                        </div>
+                        <span class="timeline-meta">9 chapters</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item anim-reveal" data-phase="5">
+                    <div class="timeline-dot"><span>5</span></div>
+                    <div class="timeline-card">
+                        <span class="timeline-tag">Visual</span>
+                        <h3>Data Visualization</h3>
+                        <p>Beautiful charts — Matplotlib fundamentals to Seaborn's statistical plots, regression, and styling.</p>
+                        <div class="timeline-chips">
+                            <span>Matplotlib</span><span>Seaborn</span><span>Statistical Plots</span><span>Heatmaps</span><span>Styling</span>
+                        </div>
+                        <span class="timeline-meta">6 chapters</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item anim-reveal" data-phase="6">
+                    <div class="timeline-dot"><span>6</span></div>
+                    <div class="timeline-card">
+                        <span class="timeline-tag">Analytics</span>
+                        <h3>Excel Intelligence</h3>
+                        <p>Advanced Excel — formulas, pivot tables, Power Query, Power Pivot, DAX, and VBA automation.</p>
+                        <div class="timeline-chips">
+                            <span>Formulas</span><span>Pivot Tables</span><span>Power Query</span><span>DAX</span><span>VBA</span>
+                        </div>
+                        <span class="timeline-meta">7 modules</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item anim-reveal" data-phase="7">
+                    <div class="timeline-dot"><span>7</span></div>
+                    <div class="timeline-card">
+                        <span class="timeline-tag">Business Intelligence</span>
+                        <h3>Power BI Prodigy</h3>
+                        <p>End-to-end BI — data modeling, DAX measures, interactive dashboards, and enterprise deployment.</p>
+                        <div class="timeline-chips">
+                            <span>Data Modeling</span><span>DAX</span><span>Dashboards</span><span>Row-Level Security</span><span>Service</span>
+                        </div>
+                        <span class="timeline-meta">6 modules</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item anim-reveal" data-phase="8">
+                    <div class="timeline-dot"><span>8</span></div>
+                    <div class="timeline-card">
+                        <span class="timeline-tag" style="color:var(--accent);">In Progress</span>
+                        <h3>Machine Learning</h3>
+                        <p>Core ML — regression, classification, clustering, ensemble methods, model evaluation with Scikit-Learn.</p>
+                        <div class="timeline-chips">
+                            <span>Scikit-Learn</span><span>Regression</span><span>Classification</span><span>Clustering</span><span>Ensembles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item anim-reveal" data-phase="9">
+                    <div class="timeline-dot"><span>9</span></div>
+                    <div class="timeline-card">
+                        <span class="timeline-tag" style="color:var(--accent-2);">Upcoming</span>
+                        <h3>Deep Learning & NLP</h3>
+                        <p>Neural networks, CNNs, RNNs, transformers, and natural language processing with modern frameworks.</p>
+                        <div class="timeline-chips">
+                            <span>TensorFlow</span><span>PyTorch</span><span>CNNs</span><span>Transformers</span><span>NLP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item anim-reveal" data-phase="10">
+                    <div class="timeline-dot"><span>10</span></div>
+                    <div class="timeline-card">
+                        <span class="timeline-tag" style="color:#6ee7b7;">Active Research</span>
+                        <h3>Gen AI & Deployment</h3>
+                        <p>LLMs, prompt engineering, RAG, fine-tuning, and deploying ML models to production.</p>
+                        <div class="timeline-chips">
+                            <span>LLMs</span><span>Prompt Eng.</span><span>RAG</span><span>Fine-Tuning</span><span>MLOps</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section section-dark" id="projects">
+        <div class="container">
+            <div class="section-label anim-reveal">
+                <span class="label-num">04</span> Projects
+            </div>
+            <h2 class="section-heading anim-reveal">Work in <span class="text-accent">progress.</span></h2>
+
+            <div class="projects-empty anim-reveal">
+                <div class="code-editor">
+                    <div class="editor-bar">
+                        <div class="editor-dots">
+                            <span style="background:#ff5f57"></span>
+                            <span style="background:#ffbd2e"></span>
+                            <span style="background:#28c840"></span>
+                        </div>
+                        <span class="editor-filename" id="editor-filename">eda_pipeline.py</span>
+                    </div>
+                    <div class="editor-tabs">
+                        <button class="editor-tab active" data-tab="eda">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#e8c46c; margin-right:4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            eda_pipeline.py
+                        </button>
+                        <button class="editor-tab" data-tab="sql">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#fb923c; margin-right:4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            query_optimizer.sql
+                        </button>
+                        <button class="editor-tab" data-tab="agent">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#6ee7b7; margin-right:4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            agent_workflow.py
+                        </button>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-line"><span class="ln">1</span><span class="kw">class</span> <span class="cls">MLDataPipeline</span>:</div>
+                        <div class="editor-line"><span class="ln">2</span>    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="pr">self</span>, data_path: <span class="st">str</span>):</div>
+                        <div class="editor-line"><span class="ln">3</span>        <span class="pr">self</span>.data_path = data_path</div>
+                        <div class="editor-line"><span class="ln">4</span>        <span class="pr">self</span>.status = <span class="st">"Initialized"</span></div>
+                        <div class="editor-line"><span class="ln">5</span></div>
+                        <div class="editor-line"><span class="ln">6</span>    <span class="kw">def</span> <span class="fn">run_pipeline</span>(<span class="pr">self</span>) -> <span class="st">str</span>:</div>
+                        <div class="editor-line"><span class="ln">7</span>        <span class="pr">self</span>.clean_data()</div>
+                        <div class="editor-line"><span class="ln">8</span>        <span class="pr">self</span>.extract_features()</div>
+                        <div class="editor-line"><span class="ln">9</span>        <span class="pr">self</span>.train_model()</div>
+                        <div class="editor-line"><span class="ln">10</span>        <span class="pr">self</span>.status = <span class="st">"Deployed"</span></div>
+                        <div class="editor-line"><span class="ln">11</span>        <span class="kw">return</span> <span class="st">"Success"</span></div>
+                        <div class="editor-line blink-line"><span class="ln">12</span><span class="cursor-block">|</span></div>
+                    </div>
+                </div>
+                <div class="projects-info" id="project-detail-panel">
+                    <div class="project-status-wrapper">
+                        <span class="project-status-tag" id="project-status">In Development</span>
+                        <span class="coming-badge" id="project-timeline" style="margin-bottom: 0;">Launching Summer 2027</span>
+                    </div>
+                    <h3 id="project-title">EDA Pipeline</h3>
+                    <p id="project-objective"><strong>Objective:</strong> <span id="project-objective-text">Automating exploratory data analysis and visual profiling for raw tabular datasets.</span></p>
+                    <p id="project-desc" style="margin-bottom: 24px;">Translating theoretical frameworks into production-ready scripts, deploying analytical tools, and structuring data pipelines for real-world application.</p>
+                    
+                    <div class="project-chips-wrapper">
+                        <h4 class="chips-heading" style="font-size: 0.8rem; text-transform: uppercase; color: var(--fg-3); margin-bottom: 10px; letter-spacing: 0.05em;">Technologies</h4>
+                        <div class="project-chips" id="project-chips">
+                            <span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 32px;">
+                        <a href="#" class="btn-fill placeholder-link" id="project-github-btn">
+                            <span>View Source on GitHub</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-label anim-reveal">
+                <span class="label-num">05</span> Contact
+            </div>
+            <h2 class="section-heading section-heading-lg anim-reveal">Let's build<br><span class="text-accent">something together.</span></h2>
+            <p class="section-sub anim-reveal">Open to collaborations, conversations, and learning opportunities.</p>
+
+            <div class="contact-grid anim-reveal">
+                <!-- Left Column: Direct channels -->
+                <div class="contact-left">
+                    <div class="contact-cards">
+                        <a href="https://github.com/Siraj22-10" class="c-card" target="_blank" rel="noopener noreferrer">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            <div>
+                                <span class="c-card-label">GitHub</span>
+                                <span class="c-card-value">Siraj22-10</span>
+                            </div>
+                            <svg class="c-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/siraj-sk-19272041a?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="c-card" target="_blank" rel="noopener noreferrer">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0h.003z"/></svg>
+                            <div>
+                                <span class="c-card-label">LinkedIn</span>
+                                <span class="c-card-value">Siraj SK</span>
+                            </div>
+                            <svg class="c-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+                        </a>
+
+                        <a href="mailto:aimaker22102006@gmail.com" class="c-card" rel="noopener noreferrer">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            <div>
+                                <span class="c-card-label">Email</span>
+                                <span class="c-card-value">aimaker22102006@gmail.com</span>
+                            </div>
+                            <svg class="c-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="collab-banner" style="max-width: 100%; margin-top: 24px;">
+                        <div class="collab-dot"></div>
+                        <span>Available for collaboration — let's create something meaningful.</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Glassmorphic Contact Form -->
+                <div class="contact-right">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label for="form-name">Name</label>
+                            <input type="text" id="form-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-email">Email</label>
+                            <input type="email" id="form-email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-message">Message</label>
+                            <textarea id="form-message" rows="5" placeholder="How can I help you?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-fill submit-btn" id="submit-btn" style="border: none;">
+                            <span>Send Message</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><line x1="22" y1="2" x2="11" y2="13"/><polyline points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="footer-logo">Siraj<span class="logo-dot">.</span></span>
+            <span class="footer-copy">Designed & crafted by Siraj · © 2026</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
